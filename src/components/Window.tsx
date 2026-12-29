@@ -74,30 +74,31 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, c
     <section
       ref={frame}
       aria-label={title}
+      data-active={active}
       onPointerDownCapture={onActivate}
       onFocusCapture={onActivate}
       style={{ left: position?.x, top: position?.y, zIndex: layer }}
-      className={`${active ? '' : 'hidden md:block'} md:absolute ${compact ? 'w-[400px]' : 'w-[800px]'} max-w-[90vw] md:max-w-full overflow-hidden rounded-2xl border-2 border-blue-300 shadow-xl`}
+      className={`${active ? '' : 'hidden md:block'} md:absolute ${compact ? 'w-[400px]' : 'w-[800px]'} max-w-[90vw] md:max-w-full overflow-hidden glass-window`}
     >
       <div
         onPointerDown={startDrag}
         onPointerMove={move}
         onLostPointerCapture={() => { drag.current = null }}
-        className="relative flex items-center border-b border-sky-400 bg-linear-to-b from-white via-sky-100 to-sky-300 p-4 select-none md:touch-none md:cursor-grab md:active:cursor-grabbing"
+        className="window-bar select-none md:touch-none md:cursor-grab md:active:cursor-grabbing"
       >
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="relative h-4 w-4 rounded-full bg-[#FF605C] cursor-pointer after:absolute after:-inset-2"
-            aria-label={`Close ${title}`}
-          />
-          <span className="h-4 w-4 rounded-full bg-[#FFBD44]" aria-hidden="true" />
-          <span className="h-4 w-4 rounded-full bg-[#00CA4E]" aria-hidden="true" />
-        </div>
-        <p className="ml-3 truncate min-[400px]:absolute min-[400px]:left-1/2 min-[400px]:ml-0 min-[400px]:-translate-x-1/2">{title}</p>
+        <button
+          type="button"
+          onClick={onClose}
+          className="window-close"
+          aria-label={`Close ${title}`}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </button>
+        <p className="truncate">{title}</p>
       </div>
-      <div className="max-h-[65dvh] md:max-h-[min(65dvh,calc(100dvh-5rem))] overflow-y-auto bg-white p-6">
+      <div className="window-body max-h-[65dvh] md:max-h-[min(65dvh,calc(100dvh-5rem))] overflow-y-auto">
         {children}
       </div>
     </section>

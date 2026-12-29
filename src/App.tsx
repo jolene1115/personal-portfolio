@@ -23,9 +23,7 @@ function App() {
   }
 
   return (
-    <main className="relative min-h-screen
-          bg-[radial-gradient(ellipse_at_center,#ffffff_0%,#dbeafe_50%,#93c5fd_100%)]
-          flex flex-col items-center justify-center gap-6 py-6">
+    <main className="desktop relative min-h-screen flex flex-col items-center justify-center gap-6 py-6">
       <div className="empty:hidden md:fixed md:inset-2 md:right-40">
         {titles.map(title => {
           const index = stack.indexOf(title)
