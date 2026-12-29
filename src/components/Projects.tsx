@@ -16,11 +16,11 @@ export default function Projects() {
             </div>
            
 
-            <div className="space-y-2 sm: pt-10">
+            <div className="space-y-2 pt-10">
                 <img
                 src="/images/circleback.jpg"
                 alt="CircleBack main screen"
-                className="aspect-video w-full rounded-lg bg-slate-100 object-contai"
+                className="aspect-video w-full rounded-lg bg-slate-100 object-contain"
                 />
                 <div className ="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                     <a href="https://github.com/jolene1115/circleback" 
@@ -82,7 +82,7 @@ export default function Projects() {
                 </p>
             </div>
         
-            <div className="space-y-2 sm: pt-2">
+            <div className="space-y-2 pt-2">
                 <img
                 src="/images/InkQuestNew.png"
                 alt="InkQuest logo"
