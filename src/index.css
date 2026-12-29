@@ -8,9 +8,9 @@
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("/fonts/cormorant-garamond-600.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
 }
 
@@ -23,7 +23,9 @@
   --color-slate-deep: #344254;
   --color-ink-muted: #50617A;
   --font-sans: Inter, system-ui, sans-serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-weight-display: 500;
+  --font-weight-section: 600;
   --spacing-panel: 1.5rem;
   --spacing-control: 0.5rem;
   --radius-panel: 1.375rem;
@@ -52,6 +54,14 @@ body {
 }
 
 .desktop {
+  --bar-height: 2.625rem;
+  --dock-space: clamp(3.5rem, 10dvh, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-panel);
+  min-height: 100dvh;
+  padding-bottom: var(--spacing-panel);
   isolation: isolate;
   background:
     radial-gradient(ellipse 75% 47% at 6% 76%, var(--color-moonlight), transparent 93%),
@@ -116,24 +126,181 @@ body {
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
+  border: .375rem solid transparent;
   border-radius: 50%;
+  background: rgb(181 174 216 / 48%) padding-box;
   cursor: pointer;
 }
 
 .window-close:is(:hover, :focus-visible) {
-  background: rgb(117 137 168 / 16%);
+  background-color: rgb(170 161 208 / 72%);
 }
 
 .window-body {
+  max-height: 65dvh;
   background: var(--surface-reading);
   padding: var(--spacing-panel);
 }
 
-.window-body h1 {
-  font: 600 clamp(2rem, 5vw, 2.5rem)/1.1 var(--font-display);
-  color: var(--color-slate-deep);
+.desktop-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--bar-height);
+  padding-inline: clamp(1rem, 2.6vw, 3rem);
+  font-size: .875rem;
+  background: rgb(245 248 255 / 30%);
+  backdrop-filter: blur(14px);
+  border-bottom: var(--divider);
 }
 
-.window-body .text-gray-500 {
+.desktop-bar strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.desktop-folders {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 1fr);
+  width: min(94vw, 19rem);
+  row-gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.welcome-window {
+  width: clamp(37.5rem, 52vw, 42.5rem);
+}
+
+.welcome-window .window-body {
+  --surface-reading: rgb(255 254 251 / 80%);
+  max-height: none;
+  padding: clamp(1.25rem, 3.6vw, 3.25rem);
+}
+
+.welcome-label, .welcome-tagline, .welcome-hint {
   color: var(--color-ink-muted);
+}
+
+.welcome-label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .8125rem;
+  font-weight: 550;
+  letter-spacing: .22em;
+}
+
+.welcome-label span {
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+.welcome-intro {
+  container-type: inline-size;
+}
+
+.welcome-intro h1 {
+  margin: .375rem 0 1rem;
+  font: var(--font-weight-display) clamp(2rem, 12cqi, 4rem)/1.16 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+.window-body h2 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-section);
+}
+
+.welcome-majors {
+  font-size: clamp(1rem, 3.4cqi, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.welcome-university {
+  margin-top: .25rem;
+  font-size: clamp(.9375rem, 3cqi, 1.125rem);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.welcome-tagline {
+  margin-top: 1.25rem;
+  max-width: 42ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.welcome-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7rem 1.45rem;
+  border-radius: .625rem;
+  background: var(--color-slate-deep);
+  color: var(--color-moonlight);
+  font-weight: 550;
+}
+
+.welcome-actions a:hover {
+  background: var(--color-ink-muted);
+}
+
+.welcome-hint {
+  margin-top: .875rem;
+  font-size: .875rem;
+}
+
+@media (min-width: 48rem) {
+  .desktop {
+    --folder-space: max(18rem, 33vw);
+    --workspace-top: calc(var(--bar-height) + .75rem);
+    --workspace-height: calc(100dvh - var(--workspace-top) - var(--dock-space));
+  }
+
+  .workspace {
+    position: fixed;
+    inset: var(--workspace-top) var(--folder-space) var(--dock-space) 1.5vw;
+  }
+
+  /* Allow space for the title bar and frame even on short laptops. */
+  .workspace .window-body {
+    max-height: min(65dvh, calc(var(--workspace-height) - 3.25rem));
+  }
+
+  .workspace .welcome-window .window-body {
+    max-height: calc(var(--workspace-height) - 3.25rem);
+  }
+
+  .desktop-folders {
+    position: fixed;
+    width: min(23rem, calc(var(--folder-space) - 2vw));
+    left: max(calc(100vw - var(--folder-space) + 1vw), 80vw - 11.5rem);
+    padding: .625rem;
+    row-gap: clamp(.75rem, 3dvh, 2.25rem);
+    top: max(var(--workspace-top), min(43dvh, 100dvh - var(--dock-space) - 15rem));
+    bottom: var(--dock-space);
+    align-content: start;
+    overflow-y: auto;
+  }
+
+  .desktop-folders img {
+    width: clamp(4rem, 6.5vw, 5.75rem);
+    height: auto;
+  }
+}
+
+/* A portrait crop moves the moon left, above the window workspace. */
+@media (min-width: 48rem) and (max-aspect-ratio: 5/4) {
+  .desktop {
+    --workspace-top: 40dvh;
+  }
 }

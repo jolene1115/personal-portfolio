@@ -9,7 +9,7 @@ type WindowProps = {
   offset: number
   active: boolean
   children: ReactNode
-  compact?: boolean
+  welcome?: boolean
 }
 
 type Point = { x: number; y: number }
@@ -22,8 +22,9 @@ function withinDesktop(frame: HTMLElement, point: Point) {
   }
 }
 
-function Window({ title, onClose, onActivate, layer, offset, active, children, compact = false }: WindowProps) {
+function Window({ title, onClose, onActivate, layer, offset, active, children, welcome = false }: WindowProps) {
   const frame = useRef<HTMLElement>(null)
+  const moved = useRef(false)
   const drag = useRef<{ id: number; offset: Point } | null>(null)
   const [position, setPosition] = useState<Point | null>(null)
 
@@ -34,13 +35,13 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, c
     function fit() {
       // On mobile CSS puts the active window in normal document flow.
       if (getComputedStyle(element).position !== 'absolute') return
-      // Leave space above and below the center for the folder cascade.
+      // Keep untouched windows centered in the available space as the viewport changes.
       const freeHeight = desktop.clientHeight - element.offsetHeight
       const initial = {
-        x: (window.innerWidth - element.offsetWidth) / 2 - desktop.offsetLeft + offset,
+        x: (desktop.clientWidth - element.offsetWidth) / 2 + offset,
         y: freeHeight / 2 + offset,
       }
-      setPosition(current => withinDesktop(element, current ?? initial))
+      setPosition(current => withinDesktop(element, moved.current && current ? current : initial))
     }
 
     fit()
@@ -63,6 +64,7 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, c
 
   function move(event: PointerEvent<HTMLDivElement>) {
     if (drag.current?.id !== event.pointerId) return
+    moved.current = true
     const { offset } = drag.current
     setPosition(withinDesktop(frame.current!, {
       x: event.clientX - offset.x,
@@ -78,7 +80,7 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, c
       onPointerDownCapture={onActivate}
       onFocusCapture={onActivate}
       style={{ left: position?.x, top: position?.y, zIndex: layer }}
-      className={`${active ? '' : 'hidden md:block'} md:absolute ${compact ? 'w-[400px]' : 'w-[800px]'} max-w-[90vw] md:max-w-full overflow-hidden glass-window`}
+      className={`${active ? '' : 'hidden md:block'} md:absolute ${welcome ? 'welcome-window' : 'w-[800px]'} max-w-[90vw] md:max-w-full overflow-hidden glass-window`}
     >
       <div
         onPointerDown={startDrag}
@@ -98,7 +100,7 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, c
         </button>
         <p className="truncate">{title}</p>
       </div>
-      <div className="window-body max-h-[65dvh] md:max-h-[min(65dvh,calc(100dvh-5rem))] overflow-y-auto">
+      <div className="window-body overflow-y-auto">
         {children}
       </div>
     </section>

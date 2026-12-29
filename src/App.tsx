@@ -23,8 +23,12 @@ function App() {
   }
 
   return (
-    <main className="desktop relative min-h-screen flex flex-col items-center justify-center gap-6 py-6">
-      <div className="empty:hidden md:fixed md:inset-2 md:right-40">
+    <main className="desktop">
+      <header className="desktop-bar">
+        <strong><span aria-hidden="true">✧</span> jolene's desktop</strong>
+        <span>Portfolio</span>
+      </header>
+      <div className="workspace empty:hidden">
         {titles.map(title => {
           const index = stack.indexOf(title)
           if (index === -1) return null
@@ -33,7 +37,7 @@ function App() {
             <Window
               key={title}
               title={title}
-              compact={title === 'Welcome'}
+              welcome={title === 'Welcome'}
               layer={index + 1}
               offset={title === "Welcome" ? 0 : (folders.indexOf(title) - (folders.length - 1) / 2) * 24}
               active={title === stack.at(-1)}
@@ -46,7 +50,7 @@ function App() {
         })}
       </div>
 
-      <nav aria-label="Portfolio folders" className="grid grid-cols-2 gap-x-6 gap-y-3 md:fixed md:right-6 md:top-6 md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:grid-cols-1 md:gap-6 md:p-2">
+      <nav aria-label="Portfolio folders" className="desktop-folders">
         {folders.map(name => (
           <DesktopIcon key={name} name={name} onOpen={() => activate(name)} />
         ))}
