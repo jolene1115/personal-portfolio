@@ -79,14 +79,44 @@ body {
   background: url("/images/celestial-wallpaper.webp") 90% 18% / cover no-repeat;
 }
 
-.desktop > nav img {
-  filter: drop-shadow(0 2px 3px rgb(52 66 84 / 22%));
-}
-
-.desktop > nav button p {
+.desktop-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  border-radius: .75rem;
+  cursor: pointer;
   color: #243247;
   font-weight: 500;
   text-shadow: 0 0 3px white, 0 1px 5px rgb(255 255 255 / 90%);
+}
+
+.folder-icon {
+  width: 4rem;
+  height: auto;
+  color: #566B87;
+  overflow: visible;
+  filter: drop-shadow(0 6px 9px rgb(56 75 120 / 16%)) drop-shadow(0 2px 3px rgb(69 83 128 / 9%));
+}
+
+.desktop-folder:focus-visible {
+  background: rgb(248 246 240 / 26%);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .folder-icon {
+    transition: transform 150ms ease-out;
+  }
+
+  .desktop-folder:hover .folder-icon {
+    transform: translateY(-2px);
+  }
+}
+
+.desktop-folder:is(:hover, :focus-visible) .folder-icon {
+  color: var(--color-ink-muted);
+  filter: drop-shadow(0 8px 11px rgb(56 75 120 / 20%)) drop-shadow(0 2px 3px rgb(69 83 128 / 10%));
 }
 
 .glass-window {
@@ -292,9 +322,8 @@ body {
     overflow-y: auto;
   }
 
-  .desktop-folders img {
+  .folder-icon {
     width: clamp(4rem, 6.5vw, 5.75rem);
-    height: auto;
   }
 }
 

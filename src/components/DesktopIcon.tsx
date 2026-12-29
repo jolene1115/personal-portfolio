@@ -1,23 +1,15 @@
+import FolderIcon, { type FolderName } from './FolderIcon'
+
 type DesktopIconProps = {
-  name: string
+  name: FolderName
   onOpen: () => void
 }
 
-function DesktopIcon({ name, onOpen }: DesktopIconProps) {
+export default function DesktopIcon({ name, onOpen }: DesktopIconProps) {
   return (
-   
-    <button 
-        type="button"
-        onClick={onOpen}
-        className="flex flex-col items-center cursor-pointer transition-transform duration-200 hover:scale-110">
-        <img
-          src="/icons/folder.svg"
-          alt=""
-          className="w-16 h-16"
-          />
-        <p className = "text-sm text-gray-700">{name}</p>
+    <button type="button" onClick={onOpen} className="desktop-folder">
+      <FolderIcon name={name} />
+      <span className="text-sm">{name}</span>
     </button>
   )
 }
-
-export default DesktopIcon
