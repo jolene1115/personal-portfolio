@@ -1,6 +1,6 @@
 type DesktopIconProps = {
   name: string
-  onOpen: (name:string) => void
+  onOpen: () => void
 }
 
 function DesktopIcon({ name, onOpen }: DesktopIconProps) {
@@ -8,11 +8,11 @@ function DesktopIcon({ name, onOpen }: DesktopIconProps) {
    
     <button 
         type="button"
-        onClick ={() => onOpen(name)}
+        onClick={onOpen}
         className="flex flex-col items-center cursor-pointer transition-transform duration-200 hover:scale-110">
         <img
           src="/icons/folder.svg"
-          alt={`${name} folder`}
+          alt=""
           className="w-16 h-16"
           />
         <p className = "text-sm text-gray-700">{name}</p>
