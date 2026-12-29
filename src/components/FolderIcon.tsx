@@ -25,6 +25,14 @@ const symbols = {
 
 export type FolderName = keyof typeof symbols
 
+export function FolderSymbol({ name }: { name: FolderName }) {
+  return (
+    <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      {symbols[name]}
+    </g>
+  )
+}
+
 export default function FolderIcon({ name }: { name: FolderName }) {
   const id = useId()
 
@@ -53,9 +61,8 @@ export default function FolderIcon({ name }: { name: FolderName }) {
           d="M1 37Q1 25 13 25H107Q119 25 119 37V87Q119 99 107 99H13Q1 99 1 87Z"
         />
       </g>
-      <g transform="translate(60 62)" fill="none" stroke="currentColor"
-        strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        {symbols[name]}
+      <g transform="translate(60 62)">
+        <FolderSymbol name={name} />
       </g>
     </svg>
   )

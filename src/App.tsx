@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Contact from './components/Contact'
+import Dock from './components/Dock'
 import DesktopIcon from './components/DesktopIcon'
 import Window from './components/Window'
 import Projects from './components/Projects'
@@ -9,8 +11,9 @@ import Welcome from './components/Welcome'
 
 const folders = ['About', 'Projects', 'Experience', 'Extracurriculars'] as const
 const titles = ['Welcome', ...folders] as const
-type Title = typeof titles[number]
-const contents = { Welcome, About, Projects, Experience, Extracurriculars }
+const windowTitles = [...titles, 'Contact'] as const
+type Title = typeof windowTitles[number]
+const contents = { Welcome, Contact, About, Projects, Experience, Extracurriculars }
 
 function App() {
   // Back to front. Render in stable DOM order so focusing a window never moves its nodes.
@@ -29,7 +32,7 @@ function App() {
         <span>Portfolio</span>
       </header>
       <div className="workspace empty:hidden">
-        {titles.map(title => {
+        {windowTitles.map(title => {
           const index = stack.indexOf(title)
           if (index === -1) return null
           const Content = contents[title]
@@ -37,9 +40,9 @@ function App() {
             <Window
               key={title}
               title={title}
-              welcome={title === 'Welcome'}
+              size={title === 'Welcome' ? 'welcome' : title === 'Contact' ? 'compact' : 'standard'}
               layer={index + 1}
-              offset={title === "Welcome" ? 0 : (folders.indexOf(title) - (folders.length - 1) / 2) * 24}
+              offset={title === 'Welcome' || title === 'Contact' ? 0 : (folders.indexOf(title) - (folders.length - 1) / 2) * 24}
               active={title === stack.at(-1)}
               onActivate={() => activate(title)}
               onClose={() => setStack(current => current.filter(item => item !== title))}
@@ -55,6 +58,7 @@ function App() {
           <DesktopIcon key={name} name={name} onOpen={() => activate(name)} />
         ))}
       </nav>
+      <Dock titles={titles} stack={stack} onActivate={activate} />
     </main>
   )
 }
