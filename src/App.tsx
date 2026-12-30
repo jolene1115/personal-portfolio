@@ -40,7 +40,6 @@ function App() {
             <Window
               key={title}
               title={title}
-              size={title === 'Welcome' ? 'welcome' : title === 'Contact' ? 'compact' : 'standard'}
               layer={index + 1}
               offset={title === 'Welcome' || title === 'Contact' ? 0 : (folders.indexOf(title) - (folders.length - 1) / 2) * 24}
               active={title === stack.at(-1)}

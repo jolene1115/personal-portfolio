@@ -2,17 +2,23 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent, ReactNode } from 'react'
 
 type WindowProps = {
-  title: string
+  title: keyof typeof widths
   onClose: () => void
   onActivate: () => void
   layer: number
   offset: number
   active: boolean
   children: ReactNode
-  size: 'welcome' | 'compact' | 'standard'
 }
 
-const widths = { welcome: 'welcome-window', compact: 'w-[420px]', standard: 'w-[800px]' }
+const widths = {
+  Welcome: 'welcome-window',
+  About: 'w-[840px]',
+  Experience: 'w-[840px]',
+  Projects: 'w-[900px]',
+  Extracurriculars: 'w-[880px]',
+  Contact: 'w-[440px]',
+}
 
 type Point = { x: number; y: number }
 
@@ -24,7 +30,7 @@ function withinDesktop(frame: HTMLElement, point: Point) {
   }
 }
 
-function Window({ title, onClose, onActivate, layer, offset, active, children, size }: WindowProps) {
+function Window({ title, onClose, onActivate, layer, offset, active, children }: WindowProps) {
   const frame = useRef<HTMLElement>(null)
   const moved = useRef(false)
   const drag = useRef<{ id: number; offset: Point } | null>(null)
@@ -34,14 +40,25 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, s
     const element = frame.current!
     const desktop = element.parentElement!
 
+    const folders = desktop.parentElement?.querySelector('.desktop-folders')
+
     function fit() {
       // On mobile CSS puts the active window in normal document flow.
       if (getComputedStyle(element).position !== 'absolute') return
-      // Keep untouched windows centered in the available space as the viewport changes.
+      const freeWidth = desktop.clientWidth - element.offsetWidth
       const freeHeight = desktop.clientHeight - element.offsetHeight
+      const portrait = title === 'Welcome' && window.matchMedia('(max-aspect-ratio: 5/4)').matches
+      const preferredX = title === 'Welcome'
+        ? Math.max(desktop.clientWidth * .015, desktop.clientWidth * .3425 - element.offsetWidth / 2)
+        : freeWidth * .35 + offset
+
+      // Only adjust the starting position. Keep the stagger if the window can't fit beside the grid.
+      const spaceBeforeFolders = folders
+        ? folders.getBoundingClientRect().left - desktop.getBoundingClientRect().left - element.offsetWidth
+        : freeWidth
       const initial = {
-        x: (desktop.clientWidth - element.offsetWidth) / 2 + offset,
-        y: freeHeight / 2 + offset,
+        x: spaceBeforeFolders >= 0 ? Math.min(preferredX, Math.max(0, spaceBeforeFolders - 20)) : preferredX,
+        y: freeHeight / 2 + offset + (portrait ? window.innerHeight * .18 : 0),
       }
       setPosition(current => withinDesktop(element, moved.current && current ? current : initial))
     }
@@ -51,7 +68,7 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, s
     observer.observe(desktop)
     observer.observe(element)
     return () => observer.disconnect()
-  }, [offset])
+  }, [offset, title])
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     const element = frame.current!
@@ -82,13 +99,13 @@ function Window({ title, onClose, onActivate, layer, offset, active, children, s
       onPointerDownCapture={onActivate}
       onFocusCapture={onActivate}
       style={{ left: position?.x, top: position?.y, zIndex: layer }}
-      className={`${active ? '' : 'hidden md:block'} md:absolute ${widths[size]} max-w-[90vw] md:max-w-full overflow-hidden glass-window`}
+      className={`${active ? '' : 'hidden'} md:absolute md:flex md:flex-col md:max-h-full ${widths[title]} max-w-[90vw] md:max-w-full overflow-hidden glass-window`}
     >
       <div
         onPointerDown={startDrag}
         onPointerMove={move}
         onLostPointerCapture={() => { drag.current = null }}
-        className="window-bar select-none md:touch-none md:cursor-grab md:active:cursor-grabbing"
+        className="window-bar shrink-0 select-none md:touch-none md:cursor-grab md:active:cursor-grabbing"
       >
         <button
           type="button"

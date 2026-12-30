@@ -54,6 +54,7 @@ body {
 }
 
 .desktop {
+  --dock-margin: clamp(.5rem, 1.4dvh, 1rem);
   --bar-height: 2.625rem;
   --dock-space: calc(clamp(5rem, 10dvh, 7rem) + env(safe-area-inset-bottom));
   display: flex;
@@ -286,21 +287,33 @@ body {
   .desktop {
     --folder-space: max(18rem, 33vw);
     --workspace-top: calc(var(--bar-height) + .75rem);
-    --workspace-height: calc(100dvh - var(--workspace-top) - var(--dock-space));
+    --dock-margin: clamp(20px, 2.5dvh, 24px);
+    --dock-tile: 49px;
   }
 
   .workspace {
     position: fixed;
-    inset: var(--workspace-top) var(--folder-space) var(--dock-space) 1.5vw;
+    --window-gap: clamp(8px, 6dvh - 18px, 32px);
+    /* The dock adds 20px of vertical padding and 2px of border. */
+    --dock-height: calc(var(--dock-tile) + 22px);
+    inset-inline: 0;
+    top: calc(var(--bar-height) + var(--window-gap));
+    bottom: calc(var(--dock-margin) + var(--dock-height) + var(--window-gap) + env(safe-area-inset-bottom));
+    z-index: 1;
+    pointer-events: none;
   }
 
-  /* Allow space for the title bar and frame even on short laptops. */
+  .workspace .glass-window {
+    pointer-events: auto;
+  }
+
+  .workspace .welcome-window {
+    max-width: calc(100% - var(--folder-space) - 1.5vw);
+  }
+
   .workspace .window-body {
-    max-height: min(65dvh, calc(var(--workspace-height) - 3.25rem));
-  }
-
-  .workspace .welcome-window .window-body {
-    max-height: calc(var(--workspace-height) - 3.25rem);
+    min-height: 0;
+    max-height: none;
   }
 
   .desktop-folders {
@@ -331,7 +344,6 @@ body {
 .dock {
   --tile-size: 44px;
   --symbol-size: 24px;
-  --dock-margin: clamp(.5rem, 1.4dvh, 1rem);
   position: fixed;
   z-index: 10;
   left: 50%;
@@ -352,9 +364,8 @@ body {
 
 @media (min-width: 48rem) {
   .dock {
-    --tile-size: 49px;
+    --tile-size: var(--dock-tile);
     --symbol-size: 27px;
-    --dock-margin: clamp(20px, 2.5dvh, 24px);
   }
 }
 
