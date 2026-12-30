@@ -28,7 +28,15 @@ function App() {
   return (
     <main className="desktop">
       <header className="desktop-bar">
-        <strong><span aria-hidden="true">✧</span> jolene's desktop</strong>
+        <button
+          type="button"
+          className="desktop-brand"
+          title="Refresh desktop"
+          aria-label="jolene's desktop — Refresh desktop"
+          onClick={() => window.location.reload()}
+        >
+          <span aria-hidden="true">✧</span> jolene's desktop
+        </button>
         <span>Portfolio</span>
       </header>
       <div className="workspace empty:hidden">
