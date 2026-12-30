@@ -1,0 +1,134 @@
+.extracurriculars {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  font-size: .9375rem;
+}
+
+.extracurriculars h2 {
+  font-size: clamp(1.625rem, 6.25cqi, 3rem);
+  line-height: 1.1;
+  margin-bottom: var(--spacing-panel);
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.activity {
+  display: grid;
+  align-content: start;
+  gap: .75rem;
+  padding: clamp(1rem, 3cqi, 1.375rem);
+  background: #eef3fa;
+  border: 1px solid rgb(117 137 168 / 22%);
+  border-radius: 1.125rem;
+  --activity-accent: #587497;
+}
+
+.activity[data-tone="lavender"] {
+  background: #f3f1f9;
+  --activity-accent: #706a94;
+}
+
+.activity[data-tone="rose"] {
+  background: #faf2f4;
+  --activity-accent: #946879;
+}
+
+.activity header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.activity-icon {
+  flex: 0 0 2.625rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 68%);
+  color: var(--activity-accent);
+  border-radius: .8125rem;
+}
+
+.activity-icon svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.activity-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+.activity h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.activity:first-child {
+  grid-column: 1 / -1;
+}
+
+.activity:first-child h3 {
+  font-size: 1.1875rem;
+}
+
+.activity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .125rem .75rem;
+  font-size: .875rem;
+  color: var(--color-ink-muted);
+}
+
+.activity-meta p:first-child {
+  color: var(--color-slate-deep);
+  font-weight: 550;
+}
+
+.activity ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.activity li {
+  padding: .375rem .4375rem;
+  border-radius: .4375rem;
+  background: var(--color-stardust);
+  color: #52657e;
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
+@container (min-width: 39rem) {
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Align the two roles and descriptions even when the names wrap differently. */
+  .activity:not(:first-child) {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+
+@container (max-width: 20rem) {
+  .activity header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,177 @@
+.about {
+  container-type: inline-size;
+  --about-muted: #52657e;
+  --about-rule: 1px solid rgb(117 137 168 / 28%);
+  overflow-wrap: anywhere;
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 18.5% minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-panel);
+  padding-bottom: 1.25rem;
+  border-bottom: var(--about-rule);
+}
+
+.about-intro h2 {
+  font-size: clamp(2.5rem, 5.5cqi, 3rem);
+  line-height: 1.1;
+}
+
+.about-intro p {
+  margin-top: .8rem;
+  text-wrap: balance;
+}
+
+.about-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  border: 1px solid #aab8ce;
+  border-radius: .875rem;
+  background: linear-gradient(135deg, #a9bfdc, #c5cbe2 55%, #e1e3ed);
+  font: 500 6cqi/1 var(--font-display);
+  color: var(--about-muted);
+}
+
+.about-portrait::before, .about-portrait::after {
+  content: "";
+  position: absolute;
+}
+
+.about-portrait::before {
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: .55rem;
+}
+
+.about-portrait::after {
+  top: 11%;
+  right: 10%;
+  width: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffdf5;
+}
+
+.about-portrait svg {
+  position: absolute;
+  top: 17%;
+  left: 15%;
+  width: 8%;
+}
+
+.about section {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: .625rem;
+  margin-top: 1rem;
+  font-size: .9375rem;
+}
+
+.about section svg {
+  width: 100%;
+  margin-top: .18rem;
+  color: var(--color-orbit);
+}
+
+.about h3 {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  margin-bottom: .375rem;
+}
+
+.about-school {
+  font-weight: 500;
+}
+
+.about ul, .about-status {
+  color: var(--about-muted);
+}
+
+.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: .125rem;
+}
+
+.about-interests li {
+  padding: .375rem .4375rem;
+  background: var(--color-stardust);
+  border-radius: .4375rem;
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
+.about-status {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  margin-top: .875rem;
+  font-size: .875rem;
+}
+
+.about-status::before {
+  content: "";
+  flex: 0 0 .4375rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-orbit);
+}
+
+@container (max-width: 50.5rem) {
+  .about-interests li { padding-inline: .25rem; }
+}
+
+@container (max-width: 34rem) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .about-portrait {
+    width: 6rem;
+    font-size: 2rem;
+  }
+
+  .about-intro h2 { font-size: 2rem; }
+  .about-interests li { padding-inline: .5rem; }
+}
+
+.about .about-personal {
+  border-top: var(--about-rule);
+  padding-top: .875rem;
+  row-gap: .625rem;
+}
+
+.about-personal h3 {
+  margin: 0;
+}
+
+.about .about-hobbies {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .75rem;
+  color: var(--color-slate-deep);
+  font-size: .875rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.about .about-hobbies svg {
+  margin: 0 auto .375rem;
+  max-width: 10rem;
+  border-radius: 1rem;
+}
+
+@container (max-width: 37rem) {
+  .about .about-hobbies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (max-width: 24rem) {
+  .about .about-hobbies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
