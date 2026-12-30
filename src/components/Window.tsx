@@ -119,7 +119,12 @@ function Window({ title, onClose, onActivate, layer, offset, active, children }:
         </button>
         <p className="truncate">{title}</p>
       </div>
-      <div className="window-body overflow-y-auto">
+      <div
+        className="window-body overflow-y-auto"
+        tabIndex={0}
+        role="group"
+        aria-label={title + ' content'}
+      >
         {children}
       </div>
     </section>

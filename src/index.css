@@ -173,6 +173,11 @@ body {
   padding: var(--spacing-panel);
 }
 
+/* Keep the keyboard outline inside the clipped window frame. */
+.window-body:focus-visible {
+  outline-offset: -4px;
+}
+
 .desktop-bar {
   display: flex;
   align-items: center;

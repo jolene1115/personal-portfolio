@@ -17,6 +17,7 @@ const profiles = [
 export default function Dock({ titles, stack, onActivate }: DockProps) {
   function windowProps(title: Title) {
     return {
+      'data-window': title,
       'aria-expanded': stack.includes(title),
       'aria-current': stack.at(-1) === title || undefined,
       onClick: () => {
