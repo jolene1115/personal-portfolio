@@ -9,9 +9,6 @@ export default function Welcome() {
         Software Engineering &amp; Business Information Management
       </p>
       <p className="welcome-university">University of California, Irvine</p>
-      <p className="welcome-tagline">
-        Exploring the intersection of technology, engineering, and business.
-      </p>
       <div className="welcome-actions">
         <a href="https://www.linkedin.com/in/jolene-k/" target="_blank" rel="noopener noreferrer">
           LinkedIn <span aria-hidden="true">↗</span>

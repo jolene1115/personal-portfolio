@@ -208,7 +208,7 @@ body {
   padding: clamp(1.25rem, 3.6vw, 3.25rem);
 }
 
-.welcome-label, .welcome-tagline, .welcome-hint {
+.welcome-label, .welcome-hint {
   color: var(--color-ink-muted);
 }
 
@@ -255,17 +255,10 @@ body {
   color: var(--color-ink-muted);
 }
 
-.welcome-tagline {
-  margin-top: 1.25rem;
-  max-width: 42ch;
-  text-wrap: balance;
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
-}
-
 .welcome-actions {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   gap: 1rem;
 }
 
