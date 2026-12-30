@@ -28,7 +28,7 @@ export default function About() {
         <Monogram />
         <div>
           <h2>About me</h2>
-          <p>I'm a second-year student at UC Irvine interested in technology, engineering, and business.</p>
+          <p>Hello! I'm a second-year student at UC Irvine interested in technology, engineering, and business.</p>
           <p>Outside of class, I work in IT operations at UCI and am part of the Space Telescope Project.</p>
         </div>
       </header>
