@@ -1,124 +1,105 @@
+import './Projects.css'
+
+const projects = [
+  {
+    title: 'CircleBack',
+    category: 'Full-Stack Development · AI',
+    award: '2nd Place · ZotHacks 2026',
+    description: 'An AI-powered interview and public speaking coach developed by a four-person team. Developed backend speech analysis features, integrated the Gemini API, and implemented PDF résumé extraction to generate personalized interview questions and feedback.',
+    tags: ['Python', 'FastAPI', 'React', 'JavaScript', 'Gemini API'],
+    image: { src: '/images/circleback.jpg', alt: 'CircleBack main screen', width: 2289, height: 1286 },
+    links: [
+      { label: 'GitHub', href: 'https://github.com/jolene1115/circleback' },
+      { label: 'Live demo', href: 'https://circleback-zh26.vercel.app/' },
+    ],
+  },
+  {
+    title: 'Friendli',
+    category: 'System Design · Backend Development',
+    description: 'A location-based mobile app designed in collaboration with a five-person team. Authored technical requirements and system architecture, evaluated technology tradeoffs, and developed a backend prototype to validate two core REST API workflows.',
+    tags: ['JavaScript', 'Node.js', 'Express', 'REST APIs'],
+  },
+  {
+    title: 'InkQuest',
+    category: 'Product Design · UI/UX',
+    description: 'A gamified fine motor skills development app designed by a six-person team. Synthesized 16 educator surveys and five usability sessions into product requirements, informing three design iterations and a 10+ screen Figma prototype.',
+    tags: ['Figma', 'UI/UX Design', 'User Research', 'Agile'],
+    image: { src: '/images/InkQuestNew.png', alt: 'InkQuest logo', width: 1629, height: 895 },
+    links: [
+      { label: 'Case study', href: 'https://www.figma.com/deck/N8vZmuV9HrM9mXu0VUMUeS/Case-Study-Presentation?node-id=235-2785&t=ut7rZTNy1tvipRsP-1' },
+      { label: 'Prototype', href: 'https://www.figma.com/proto/3N7p6KtTfxe6zNbXxE6VIZ/Design-Process?node-id=32-2&t=B9x6km1KDFkER2vC-1' },
+    ],
+  },
+  {
+    title: 'Airport Database Backend',
+    category: 'Backend Development · Databases',
+    description: 'Built a SQLite backend for a Tkinter application handling 15 event types across three related tables. Implemented parameterized queries and translated database constraint errors into user-facing feedback.',
+    tags: ['Python', 'SQL', 'SQLite'],
+  },
+  {
+    title: 'Direct Messaging Client',
+    category: 'Software Engineering · Networking',
+    description: 'Developed a desktop messaging client using TCP sockets and JSON for client-server communication, with a Tkinter interface and unit testing.',
+    tags: ['Python', 'TCP Sockets', 'JSON', 'Tkinter', 'unittest'],
+  },
+  {
+    title: "Jolene's Desktop",
+    category: 'Frontend Development · UI Design',
+    description: 'An interactive desktop-inspired portfolio featuring draggable windows, custom illustrations, and a celestial design system.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    note: "You're exploring it right now!",
+  },
+]
+
 export default function Projects() {
   return (
-    <div className="divide-y divide-sky-200">
-    <section className="py-6 first:pt-0 last:pb-0">
-      
-        <div className= "grid gap-4 sm:grid-cols-2 sm:items-start">
+    <article className="projects">
+      <h2>Projects</h2>
+      {projects.map(project => (
+        <section key={project.title}>
+          <header>
+            <p className="project-category">{project.category}</p>
+            <h3>{project.title}</h3>
+            {project.award && (
+              <p className="project-award">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 14v4m-4 3h8l-1-3H9Z" />
+                </svg>
+                {project.award}
+              </p>
+            )}
+          </header>
+          <div className={project.image ? 'project-with-image' : undefined}>
             <div>
-                <h2 className="font-bold">CircleBack (ZotHacks 2026 - 2nd Place)</h2>
-                <p className="mb-3 text-sm italic text-gray-600">
-                    React · JavaScript · Python · FastAPI · Gemini API
-                 </p>
-                  <p>An AI-powered web application that helps users practice for interviews and public speaking through personalized, actionable feedback. 
-            Integrated the Google Gemini API to generate role-specific interview questions and personalized feedback based on user responses. 
-            Developed features supporting resume-based interview preparation, feedback on speaking pace, filler words, and key points covered.
-            </p>
-            </div>
-           
-
-            <div className="space-y-2 pt-10">
-                <img
-                src="/images/circleback.jpg"
-                alt="CircleBack main screen"
-                className="aspect-video w-full rounded-lg bg-slate-100 object-contain"
-                />
-                <div className ="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-                    <a href="https://github.com/jolene1115/circleback" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 hover:underline">
-                    View project on GitHub
-                    <span aria-hidden="true" className="ml-1">↗</span>
+              <p>{project.description}</p>
+              {project.note && (
+                <p className="mt-2 text-sm text-ink-muted"><span aria-hidden="true">✧</span> {project.note}</p>
+              )}
+              <ul className="project-tags" aria-label="Technologies and skills">
+                {project.tags.map(tag => <li key={tag}>{tag}</li>)}
+              </ul>
+              {project.links && (
+                <div className="project-links">
+                  {project.links.map(link => (
+                    <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label === 'GitHub' ? (
+                        <svg width="18" height="18" aria-hidden="true">
+                          <use href="/icons.svg#github-icon" width="18" height="18" />
+                        </svg>
+                      ) : null}
+                      {link.label}
+                      <span aria-hidden="true">↗</span>
+                      <span className="sr-only"> for {project.title} (opens in a new tab)</span>
                     </a>
-
-                    <a href="https://circleback-zh26.vercel.app/" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 hover:underline">
-                    Try CircleBack
-                    <span aria-hidden="true" className="ml-1">↗</span>
-                    </a>
+                  ))}
                 </div>
+              )}
             </div>
-        </div>
-    </section>
-
-    <section className="py-6 first:pt-0 last:pb-0">
-         <h2 className="font-bold">Airport Database Backend</h2>
-        <p className="mb-3 text-sm italic text-gray-600">
-        Python · SQL · SQLite
-        </p>
-        <p>
-    Built a SQLite backend for a Tkinter application that handles 15 event
-    types across three related tables. Used parameterized queries and turned
-    database constraint errors into feedback the interface could display.
-  </p>
-    </section>
-
-
-<section className="py-6 first:pt-0 last:pb-0">
-         <h2 className="font-bold">Direct Messaging Client</h2>
-        <p className="mb-3 text-sm italic text-gray-600">
-        Python · Tkinter · unittest
-        </p>
-        <p>
-    A messaging application designed to allow users to communicate 
-    through a client interface. Developed as a software engineering project focused on implementing messaging functionality and exploring client-server communication.
-  </p>
-    </section>
-
-
-    <section className="py-6 first:pt-0 last:pb-0">
-        <div className= "grid gap-4 sm:grid-cols-2 sm:items-start">
-            <div>
-                <h2 className="font-bold">InkQuest</h2>
-                <p className="mb-3 text-sm italic text-gray-600">
-                    Figma · UI/UX Design · User Research
-                </p>
-
-                <p> A Figma prototype for a gamified fine-motor skills app designed for 
-                    elementary-aged children. Conducted user research and usability testing with children and 
-                    educators to guide iterative UI/UX improvements across onboarding, learning exercises, and navigation.
-                </p>
-            </div>
-        
-            <div className="space-y-2 pt-2">
-                <img
-                src="/images/InkQuestNew.png"
-                alt="InkQuest logo"
-                className="aspect-video w-full rounded-lg bg-slate-100 object-contain"
-                />
-                <div className ="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-                    <a href="https://www.figma.com/deck/N8vZmuV9HrM9mXu0VUMUeS/Case-Study-Presentation?node-id=235-2785&t=ut7rZTNy1tvipRsP-1" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 hover:underline">
-                    View Case Study
-                    <span aria-hidden="true" className="ml-1">↗</span>
-                    </a>
-                    <a href="https://www.figma.com/proto/3N7p6KtTfxe6zNbXxE6VIZ/Design-Process?node-id=32-2&t=B9x6km1KDFkER2vC-1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 hover:underline">
-                    View Prototype
-                    <span aria-hidden="true" className="ml-1">↗</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-        
-    </section>
-
-
-     <section className="py-6 first:pt-0 last:pb-0">
-         <h2 className="font-bold">Jolene's Desktop</h2>
-        <p className="mb-3 text-sm italic text-gray-600">
-        React · TypeScript · Tailwind CSS
-        </p>
-        <p>
-    You're looking at this website right now!
-  </p>
-    </section>
-    </div>
+            {project.image && <img {...project.image} />}
+          </div>
+        </section>
+      ))}
+    </article>
   )
 }
