@@ -39,8 +39,9 @@ const projects = [
   {
     title: 'Direct Messaging Client',
     category: 'Software Engineering · Networking',
-    description: 'Developed a desktop messaging client using TCP sockets and JSON for client-server communication, with a Tkinter interface and unit testing.',
-    tags: ['Python', 'TCP Sockets', 'JSON', 'Tkinter', 'unittest'],
+    description: 'Developed a desktop messaging client using TCP sockets and JSON for client-server communication, featuring a Tkinter interface, persistent local conversation history, and automated unit tests.',
+    tags: ['Python', 'TCP Sockets', 'JSON', 'Tkinter', 'pytest'],
+    screenshot: { src: '/images/direct-messaging-client.webp', alt: 'Direct Messaging Client showing a contact list and conversation', width: 1586, height: 1076 },
   },
   {
     title: "Jolene's Desktop",
@@ -79,6 +80,7 @@ export default function Projects() {
               <ul className="project-tags" aria-label="Technologies and skills">
                 {project.tags.map(tag => <li key={tag}>{tag}</li>)}
               </ul>
+              {project.screenshot && <img className="project-screenshot" {...project.screenshot} />}
               {project.links && (
                 <div className="project-links">
                   {project.links.map(link => (
