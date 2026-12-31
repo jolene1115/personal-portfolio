@@ -94,15 +94,6 @@
   border-radius: .875rem;
 }
 
-.project-screenshot {
-  display: block;
-  width: 100%;
-  max-width: 32rem;
-  height: auto;
-  margin-top: .75rem;
-  border-radius: .5rem;
-}
-
 @container (min-width: 40rem) {
   .project-with-image {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
